@@ -1,0 +1,12 @@
+# Netlify build settings.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pin Netlify's Next.js runtime explicitly; a site created by API before the first build
+# otherwise skips auto-installing it and serves a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
